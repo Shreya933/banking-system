@@ -1,29 +1,33 @@
 # NovaBank — Centralized Banking Management System
 
-Frontend prototype built with React, TypeScript, Vite, Tailwind CSS, React Router, Lucide React, Recharts and date-fns.
+Monorepo layout:
 
-## Demo accounts
-
-| Role | Email | Password |
-| --- | --- | --- |
-| System Administrator | `admin@novabank.com` | `Admin@123` |
-| Branch Manager | `manager@novabank.com` | `Manager@123` |
-| Customer | `customer@novabank.com` | `Customer@123` |
-
-Authentication is mock-only for frontend demonstration.
-
-## Scripts
-
-```bash
-npm install
-npm run dev
-npm run build
+```text
+Banking_System/
+├── frontend/   # React + Vite UI
+└── backend/    # Node + TypeScript + MongoDB API
 ```
 
-## Application flow
+## Frontend
 
-Public landing → Login / Create Account → Role-based redirect → Dashboard
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-- Admin: `/admin/dashboard` (+ 14 module pages)
-- Manager: `/manager/dashboard` (placeholder)
-- Customer: `/customer/dashboard` (placeholder)
+See [frontend/README.md](frontend/README.md) for demo accounts and scripts.
+
+## Backend
+
+```bash
+cd backend
+cp .env.example .env   # set MONGODB_URI (Atlas URI from Compass is recommended)
+npm install
+npm run db:ping
+npm run seed
+npm run dev
+```
+
+API base: `http://localhost:5000/api`  
+See [backend/README.md](backend/README.md) for routes and seeded logins.
